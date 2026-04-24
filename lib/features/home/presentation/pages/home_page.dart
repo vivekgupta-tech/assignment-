@@ -47,24 +47,13 @@ class _HomePageState extends State<HomePage> {
           SafeArea(
             child: Column(
               children: [
-                // Top Bar
                 _buildTopBar(),
-                
                 const SizedBox(height: 30),
-
-                // Greeting Bubble
                 _buildGreetingBubble(AppStrings.homeGreeting),
-
                 const Spacer(),
-
-                // Priority Conversation Card
                 _buildPriorityCard(),
-
                 const SizedBox(height: 16),
-
-                // Bottom Input Area
                 _buildBottomInputArea(),
-                
                 const SizedBox(height: 10),
               ],
             ),
@@ -80,30 +69,10 @@ class _HomePageState extends State<HomePage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildRoundedIcon(AppStrings.icHeader),
+          SvgPicture.asset(AppStrings.icHeader, width: 36, height: 36),
           _buildGuidePill(),
-          _buildRoundedIcon(AppStrings.icBell), 
+          SvgPicture.asset(AppStrings.icBell, width: 36, height: 36), 
         ],
-      ),
-    );
-  }
-
-  Widget _buildRoundedIcon(String svgPath) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: AppColors.surface.withOpacity(0.9),
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.border, width: 0.5),
-      ),
-      child: Center(
-        child: SvgPicture.asset(
-          svgPath,
-          width: 20,
-          height: 20,
-          colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
-        ),
       ),
     );
   }
@@ -112,19 +81,14 @@ class _HomePageState extends State<HomePage> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.surface.withOpacity(0.9),
+        color: const Color(0xFF1E1F23).withOpacity(0.9),
         borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.white12, width: 0.8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(
-            AppStrings.icBulb,
-            width: 16,
-            height: 16,
-            colorFilter: ColorFilter.mode(AppColors.white.withOpacity(0.7), BlendMode.srcIn),
-          ),
+          SvgPicture.asset(AppStrings.icBulb, width: 16, height: 16),
           const SizedBox(width: 8),
           const Text(
             AppStrings.noorvaGuide,
@@ -190,7 +154,7 @@ class _HomePageState extends State<HomePage> {
                     style: TextStyle(color: AppColors.white, fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                 ),
-                Icon(Icons.north_east, color: AppColors.white.withOpacity(0.5), size: 20),
+                SvgPicture.asset(AppStrings.icArrow, width: 20, height: 20),
               ],
             ),
             const SizedBox(height: 8),
@@ -219,56 +183,35 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildBottomInputArea() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.inputBackground,
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: AppColors.white05),
+        border: Border.all(color: AppColors.white05, width: 1),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: EdgeInsets.only(left: 8, bottom: 12),
-              child: Text(
-                AppStrings.askAnything,
-                style: TextStyle(color: AppColors.white38, fontSize: 16),
-              ),
+          const Padding(
+            padding: EdgeInsets.only(left: 4, bottom: 16),
+            child: Text(
+              AppStrings.askAnything,
+              style: TextStyle(color: AppColors.white38, fontSize: 16),
             ),
           ),
           Row(
             children: [
-              _buildInputIcon(AppStrings.icDocs),
+              SvgPicture.asset(AppStrings.icDocs, width: 40, height: 40),
               const SizedBox(width: 8),
               _buildGuideSelector(),
               const Spacer(),
-              _buildInputIcon(AppStrings.icMic),
-              const SizedBox(width: 8),
-              _buildInputIcon(AppStrings.icVoice),
+              SvgPicture.asset(AppStrings.icMic, width: 40, height: 40),
+              const SizedBox(width: 4),
+              SvgPicture.asset(AppStrings.icVoice, width: 40, height: 40),
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildInputIcon(String svgPath) {
-    return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: AppColors.white.withOpacity(0.06),
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: SvgPicture.asset(
-          svgPath,
-          width: 20,
-          height: 20,
-          colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
-        ),
       ),
     );
   }
@@ -277,26 +220,17 @@ class _HomePageState extends State<HomePage> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.white.withOpacity(0.06),
+        color: const Color(0xFF1E1F23),
         borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: AppColors.white12, width: 0.5),
       ),
       child: Row(
         children: [
-          SvgPicture.asset(
-            AppStrings.icBulb,
-            width: 18,
-            height: 18,
-            colorFilter: const ColorFilter.mode(AppColors.white70, BlendMode.srcIn),
-          ),
+          SvgPicture.asset(AppStrings.icBulb, width: 18, height: 18),
           const SizedBox(width: 6),
           const Text(AppStrings.guide, style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w500)),
           const SizedBox(width: 6),
-          SvgPicture.asset(
-            AppStrings.icDropdown,
-            width: 12,
-            height: 12,
-            colorFilter: ColorFilter.mode(AppColors.white.withOpacity(0.4), BlendMode.srcIn),
-          ),
+          SvgPicture.asset(AppStrings.icDropdown, width: 12, height: 12),
         ],
       ),
     );

@@ -13,4 +13,6 @@ class AppColors {
   static const Color white05 = Color(0x0DFFFFFF);
   static const Color white06 = Color(0x0FFFFFFF);
   static const Color white08 = Color(0x14FFFFFF);
+  static const Color white10 = Color(0x1AFFFFFF);
+  static const Color white12 = Color(0x1EFFFFFF);
 }

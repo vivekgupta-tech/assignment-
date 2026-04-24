@@ -33,19 +33,11 @@ class DetailsPage extends StatelessWidget {
           SafeArea(
             child: Column(
               children: [
-                // Top Bar
                 _buildTopBar(context),
-                
                 const SizedBox(height: 30),
-
-                // Guide Message Bubble
                 _buildGreetingBubble(AppStrings.guideGreeting),
-
                 const Spacer(),
-
-                // Bottom Input Area
                 _buildBottomInputArea(),
-                
                 const SizedBox(height: 10),
               ],
             ),
@@ -61,30 +53,10 @@ class DetailsPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildRoundedIcon(AppStrings.icHeader),
+          SvgPicture.asset(AppStrings.icHeader, width: 36, height: 36),
           _buildGuidePill(),
-          _buildRoundedIcon(AppStrings.icEdit), 
+          SvgPicture.asset(AppStrings.icEdit, width: 36, height: 36), 
         ],
-      ),
-    );
-  }
-
-  Widget _buildRoundedIcon(String svgPath) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: AppColors.surface.withOpacity(0.9),
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.border, width: 0.5),
-      ),
-      child: Center(
-        child: SvgPicture.asset(
-          svgPath,
-          width: 20,
-          height: 20,
-          colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
-        ),
       ),
     );
   }
@@ -93,19 +65,14 @@ class DetailsPage extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.surface.withOpacity(0.9),
+        color: const Color(0xFF1E1F23).withOpacity(0.9),
         borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.white12, width: 0.8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(
-            AppStrings.icBulb,
-            width: 16,
-            height: 16,
-            colorFilter: ColorFilter.mode(AppColors.white.withOpacity(0.7), BlendMode.srcIn),
-          ),
+          SvgPicture.asset(AppStrings.icBulb, width: 16, height: 16),
           const SizedBox(width: 8),
           const Text(
             AppStrings.noorvaGuide,
@@ -135,54 +102,33 @@ class DetailsPage extends StatelessWidget {
 
   Widget _buildBottomInputArea() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.all(16), // Figma Padding 16
       decoration: BoxDecoration(
         color: AppColors.inputBackground,
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: AppColors.white05),
+        border: Border.all(color: AppColors.white05, width: 1),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: EdgeInsets.only(left: 8, bottom: 12),
-              child: Text(
-                AppStrings.askAnything,
-                style: TextStyle(color: AppColors.white38, fontSize: 16),
-              ),
+          const Padding(
+            padding: EdgeInsets.only(left: 4, bottom: 16),
+            child: Text(
+              AppStrings.askAnything,
+              style: TextStyle(color: AppColors.white38, fontSize: 16),
             ),
           ),
           Row(
             children: [
-              _buildInputIcon(AppStrings.icDocs),
+              SvgPicture.asset(AppStrings.icDocs, width: 40, height: 40),
               const Spacer(),
-              _buildInputIcon(AppStrings.icMic),
-              const SizedBox(width: 8),
-              _buildInputIcon(AppStrings.icVoice),
+              SvgPicture.asset(AppStrings.icMic, width: 40, height: 40),
+              const SizedBox(width: 4), // Figma Gap 4px
+              SvgPicture.asset(AppStrings.icVoice, width: 40, height: 40),
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildInputIcon(String svgPath) {
-    return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: AppColors.white06,
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: SvgPicture.asset(
-          svgPath,
-          width: 20,
-          height: 20,
-          colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
-        ),
       ),
     );
   }
